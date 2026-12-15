@@ -151,6 +151,10 @@ def run(args):
             swimlane_id=int(task["swimlane_id"]),
         )
         print("moved" if done else "not moved")
+    elif args.command == "assign":
+        task = task_of(project, args.card)
+        done = call("updateTask", id=int(task["id"]), owner_id=int(call("getMe")["id"]))
+        print("assigned" if done else "not assigned")
     elif args.command == "comment":
         task = task_of(project, args.card)
         created = call("createComment", task_id=int(task["id"]), user_id=int(call("getMe")["id"]), content=args.text)
@@ -197,6 +201,7 @@ def parser():
     comment.add_argument("card")
     comment.add_argument("text")
     add("close").add_argument("card")
+    add("assign").add_argument("card")
     create = add("create")
     create.add_argument("title")
     create.add_argument("--column", required=True)

@@ -54,6 +54,7 @@ Before any write, show which card, which change and the exact comment text, and 
 |---|---|
 | `move S2-10 Doing` | Move to a column |
 | `comment S2-10 "text"` | Comment |
+| `assign S2-10` | Assign the card to the user |
 | `close S2-10` | Close |
 | `create "title" --column To-do --lane "Sprint 2" [--ref S2-16] [--description "..."] [--tag backend] [--mine]` | Create a card |
 
