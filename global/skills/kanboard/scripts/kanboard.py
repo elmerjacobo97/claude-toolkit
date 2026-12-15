@@ -135,7 +135,7 @@ def run(args):
     elif args.command == "show":
         task = task_of(project, args.card)
         print_tasks(project, [task])
-        print("points:", task.get("score"), "| hours:", task.get("time_estimated"))
+        print("points:", task.get("score"), "| estimated:", task.get("time_estimated"), "| spent:", task.get("time_spent"))
         print(task.get("description") or "(no description)")
         for comment in call("getAllComments", task_id=int(task["id"])):
             print(f"- {comment.get('username')}: {comment['comment']}")
@@ -155,6 +155,22 @@ def run(args):
         task = task_of(project, args.card)
         done = call("updateTask", id=int(task["id"]), owner_id=int(call("getMe")["id"]))
         print("assigned" if done else "not assigned")
+    elif args.command == "time":
+        task = task_of(project, args.card)
+        subtasks = call("getAllSubtasks", task_id=int(task["id"])) or []
+        # The board replaces the card totals with the sum of its subtasks.
+        if not subtasks and float(task.get("time_spent") or 0) > 0:
+            sys.exit(f"The card already has {task['time_spent']}h typed by hand; adding a subtask would replace it")
+        created = call(
+            "createSubtask",
+            task_id=int(task["id"]),
+            title=args.title,
+            user_id=int(call("getMe")["id"]),
+            time_spent=args.hours,
+            time_estimated=0 if subtasks else float(task.get("time_estimated") or 0),
+            status=2,
+        )
+        print("logged" if created else "not logged")
     elif args.command == "comment":
         task = task_of(project, args.card)
         created = call("createComment", task_id=int(task["id"]), user_id=int(call("getMe")["id"]), content=args.text)
@@ -202,6 +218,10 @@ def parser():
     comment.add_argument("text")
     add("close").add_argument("card")
     add("assign").add_argument("card")
+    time = add("time")
+    time.add_argument("card")
+    time.add_argument("hours", type=float)
+    time.add_argument("--title", default="Desarrollo")
     create = add("create")
     create.add_argument("title")
     create.add_argument("--column", required=True)

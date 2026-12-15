@@ -55,12 +55,19 @@ Before any write, show which card, which change and the exact comment text, and 
 | `move S2-10 Doing` | Move to a column |
 | `comment S2-10 "text"` | Comment |
 | `assign S2-10` | Assign the card to the user |
+| `time S2-10 3 [--title "..."]` | Log hours spent (adds a done subtask) |
 | `close S2-10` | Close |
 | `create "title" --column To-do --lane "Sprint 2" [--ref S2-16] [--description "..."] [--tag backend] [--mine]` | Create a card |
 
 Write card titles and comments in the language the board uses.
 
 Afterwards, read the card with `show` and report what actually happened: the board may run automatic actions (for example, `close` may also move the card to **Done** and add a comment).
+
+## Time spent
+
+When proposing to move a card to the testing column, also propose the hours to log. The number is **what a full-stack developer with 4 years of experience would have needed doing the work by hand**, not how long the AI or this session took. Count understanding and reproducing the problem, reading docs, coding, manual testing, checks, commit and MR, and verifying the deployment.
+
+Show the breakdown, say it is an estimate of manual work, and wait for the user to confirm or change the number. Check `show` first: if the card already has hours, say so instead of adding on top.
 
 ## Reminding about the card while working
 
