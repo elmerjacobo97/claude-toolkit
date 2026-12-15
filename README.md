@@ -34,6 +34,7 @@ cp -R project/skills/<name> /path/to/project/.claude/skills/
 | `forge-resources` | global | skill | Manage Forge link resources |
 | `forge-tickets` | global | skill | Manage Forge Dev Board tickets |
 | `forge-weekly` | global | skill | Build the weekly Forge activity report |
+| `kanboard` | global | skill | Read and update Kanboard cards, and propose moving them after an MR |
 
 ## License
 
