@@ -13,3 +13,11 @@ Personal catalog of Claude Code skills and agents. No installer; users copy fold
 2. Check it has no secrets, tokens, or absolute personal paths.
 3. Add a row to the Catalog table in `README.md` (Name, Scope, Type, Description).
 4. Commit with Conventional Commits (`feat: add <name> skill`).
+
+## Git
+
+```
+Git workflow: direct
+Git host: github
+Base branch: main
+```
