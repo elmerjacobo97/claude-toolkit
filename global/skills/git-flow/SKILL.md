@@ -80,9 +80,10 @@ Runs before staging, in every mode. One commit per logical change, never one com
 2. Each group gets its own Conventional Commit type and message. Tests stay with the code they cover.
 3. Stage only that group's files, commit, then repeat for the next group.
 4. Show the planned groups (files + message) in one short list before the first commit. Skip this only when there is a single group.
-5. A version bump belongs to the `fix`/`feat` group, never to a `docs`/`chore` one.
+5. A version bump belongs to the last `fix`/`feat` group, never to a `docs`/`chore` one, so the bumped commit contains every change of that version.
 6. If one file mixes two purposes, ask before splitting it with `git add -p`.
 7. `branch`/`review`/`full`: all groups go on the same branch and PR/MR.
+8. Order the groups so every commit passes the project's checks on its own: a fix goes before the check, test, or CI rule that would fail without it.
 
 ## Modes
 
@@ -125,7 +126,7 @@ Claude opens and merges the PR/MR.
 ## Rules
 
 - Only run when the user asks to commit, push, merge, or says the PR/MR was reviewed.
-- Commit messages: Conventional Commits.
+- Commit messages: Conventional Commits. Add a one or two sentence body explaining why when the title does not make it obvious. Never list the files or lines changed.
 - Group changes into separate commits by purpose (see "Commit grouping").
 - Never bump a version without asking first.
 - Never use `--force`, `--no-verify`, or `reset --hard` without explicit confirmation.
